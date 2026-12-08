@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0
+
+- Baked-in endpoint pool auto-starts lazily on first use (not at
+  import) on machines other than the client VM: seed plus public
+  lists, bounded quick check, rotation/upstream resolution, and
+  background refresh while the process lives. The pool service is
+  an optional seed source only. Local checking refuses on the VM;
+  `TOOLKIT_POOL=off` disables the pool.
+- Pool service checks a rotating window over the full candidate
+  set; healthy results accumulate across cycles. Optional collector
+  command refreshes the seed list on a throttled schedule.
+
 ## 1.2.0
 
 - Endpoint pool is off by default: enable per process with

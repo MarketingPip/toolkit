@@ -44,9 +44,11 @@ println!("{}", tk.status()?);
   return the matching part of an HTML document.
 - `ensure_browser()` / `ensureBrowser()` — return a browser executable
   path, installing a suitable build on first use if none is present.
-- `refresh_pool()` / `refreshPool()` — refresh the shared endpoint pool.
-  Pool features are off by default; enable with `TOOLKIT_POOL=on` or
-  `set_pool_enabled(True)` / `setPoolEnabled(true)`.
+- `refresh_pool()` / `refreshPool()` — refresh the endpoint pool.
+  The pool auto-starts lazily on first use and refreshes in the
+  background; `ensure_pool()` / `ensurePool()` starts it explicitly,
+  `rotate_exit()` / `rotateExit()` rotates the exit.
+  `TOOLKIT_POOL=off` disables it.
 - `curl(url, options)` — perform an HTTP request and return the response.
 - `status()` — return library status and version information.
 - `browser_launch_options()` / `browserLaunchOptions()` — return an options
