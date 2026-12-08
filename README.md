@@ -36,6 +36,15 @@ println!("{}", tk.status()?);
 ## API
 
 - `fetch(url, options)` — perform an HTTP request and return the response.
+  Pass `section` (for example `"#main"` or `"title"`) to also return that
+  part of the page as `response.section`.
+- `fetch_wait(url, options)` / `fetchWait(url, options)` — like `fetch`,
+  waiting and retrying until the page is ready or the timeout passes.
+- `extract_section(html, section)` / `extractSection(html, section)` —
+  return the matching part of an HTML document.
+- `ensure_browser()` / `ensureBrowser()` — return a browser executable
+  path, installing a suitable build on first use if none is present.
+- `refresh_pool()` / `refreshPool()` — refresh the shared endpoint pool.
 - `curl(url, options)` — perform an HTTP request and return the response.
 - `status()` — return library status and version information.
 - `browser_launch_options()` / `browserLaunchOptions()` — return an options
